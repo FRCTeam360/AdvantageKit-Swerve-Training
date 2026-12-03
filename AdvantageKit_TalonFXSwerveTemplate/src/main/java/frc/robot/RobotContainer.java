@@ -31,6 +31,9 @@ import frc.robot.subsystems.drive.GyroIOSim;
 import frc.robot.subsystems.drive.ModuleIO;
 import frc.robot.subsystems.drive.ModuleIOMapleSim;
 import frc.robot.subsystems.drive.ModuleIOTalonFX;
+import frc.robot.subsystems.indexer.Indexer;
+import frc.robot.subsystems.indexer.IndexerIOSim;
+import frc.robot.subsystems.indexer.IndexerIOSparkMax;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
 import frc.robot.subsystems.vision.VisionIO;
@@ -53,6 +56,8 @@ public class RobotContainer {
   private final Vision vision;
 
   private final Flywheel flywheel;
+
+  private final Indexer indexer;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -125,6 +130,7 @@ public class RobotContainer {
                 new VisionIOLimelight(VisionConstants.camera0Name, drive::getRotation));
 
         flywheel = new Flywheel(new FlywheelIOTalonFX());
+        indexer = new Indexer(new IndexerIOSparkMax());
         break;
 
       case SIM:
@@ -149,6 +155,7 @@ public class RobotContainer {
                 new VisionIOPhotonVisionSim(
                     VisionConstants.camera0Name, VisionConstants.robotToCamera0, drive::getPose));
         flywheel = new Flywheel(new FlywheelIOSim());
+        indexer = new Indexer(new IndexerIOSim());
         break;
 
       default:
@@ -166,6 +173,7 @@ public class RobotContainer {
 
         vision = new Vision(drive::addVisionMeasurement, new VisionIO() {});
         flywheel = new Flywheel(new FlywheelIOTalonFX());
+        indexer = new Indexer(new IndexerIOSparkMax());
         break;
     }
 
@@ -236,6 +244,7 @@ public class RobotContainer {
     controller.y().onFalse(new InstantCommand(() -> roller.stop()));
 
     controller.leftBumper().whileTrue(flywheel.setDutyCycleCommand(() -> 1.0));
+    controller.rightBumper().whileTrue(indexer.setDutyCycleCommand(() -> 1.0));
   }
 
   /**
