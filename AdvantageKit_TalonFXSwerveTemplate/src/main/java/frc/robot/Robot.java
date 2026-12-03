@@ -41,6 +41,8 @@ public class Robot extends LoggedRobot {
           default -> "Unknown";
         });
 
+    Logger.recordMetadata("RobotType", Constants.robotType.toString());
+
     // Set up data receivers & replay source
     switch (Constants.currentMode) {
       case REAL:
@@ -97,9 +99,7 @@ public class Robot extends LoggedRobot {
 
   /** This function is called periodically when disabled. */
   @Override
-  public void disabledPeriodic() {
-    robotContainer.updateSimulation();
-  }
+  public void disabledPeriodic() {}
 
   /** This autonomous runs the autonomous command selected by your {@link RobotContainer} class. */
   @Override
@@ -149,5 +149,7 @@ public class Robot extends LoggedRobot {
 
   /** This function is called periodically whilst in simulation. */
   @Override
-  public void simulationPeriodic() {}
+  public void simulationPeriodic() {
+    robotContainer.updateSimulation();
+  }
 }
