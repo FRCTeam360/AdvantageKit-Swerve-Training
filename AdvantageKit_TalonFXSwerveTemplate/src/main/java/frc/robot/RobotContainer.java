@@ -18,6 +18,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.commands.AutoCommands;
 import frc.robot.commands.DriveCommands;
 import frc.robot.subsystems.Launcher.Flywheel;
 import frc.robot.subsystems.Launcher.FlywheelIOSim;
@@ -53,6 +54,7 @@ public class RobotContainer {
   private final Vision vision;
 
   private final Flywheel flywheel;
+  private final Roller roller;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -169,7 +171,14 @@ public class RobotContainer {
         break;
     }
 
+    // The roller is the same hardware on every robot config.
+    roller = new Roller();
+
     // Set up auto routines
+    // Named commands must be registered after AutoBuilder is configured (in the Drive
+    // constructor) and before the chooser builds the PathPlanner autos.
+    AutoCommands.registerCommands(flywheel, roller);
+
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
 
     // Set up SysId routines
@@ -199,7 +208,6 @@ public class RobotContainer {
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   private void configureButtonBindings() {
-    Roller roller = new Roller();
     // Default command, normal field-relative drive
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
