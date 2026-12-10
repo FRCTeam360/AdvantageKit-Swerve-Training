@@ -18,9 +18,10 @@ import edu.wpi.first.units.measure.*;
 // https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/tuner-swerve/index.html
 //
 // TODO: The saved export is incomplete ("IsValidConfiguration": false), so a few values could not
-// be filled in and are marked TODO below: wheel radius, speed at 12 V, and the drivetrain
-// dimensions were only available as track sizes. Re-open the project in Tuner X and re-export to
-// replace them once the 2024 drivebase is measured.
+// be filled in and are marked TODO below: speed at 12 V, and the drivetrain dimensions were only
+// available as track sizes. Re-open the project in Tuner X and re-export to replace them once the
+// 2024 drivebase is measured. The wheel radius is 2 in and was supplied by hand, since the export
+// records it as 0.0.
 //
 // Nothing references this class yet; see DriveConfig for how a drivebase is handed to Drive.
 public class Drivebase2024 {
@@ -103,8 +104,8 @@ public class Drivebase2024 {
 
   private static final double kDriveGearRatio = 5.357142857142857;
   private static final double kSteerGearRatio = 21.428571428571427;
-  // TODO: the 2024 export has WheelRadiusInches = 0.0; replace with the real wheel radius
-  private static final Distance kWheelRadius = Inches.of(0);
+  // The 2024 export records WheelRadiusInches = 0.0, so this was filled in by hand: a 4 in wheel
+  private static final Distance kWheelRadius = Inches.of(2);
 
   private static final boolean kInvertLeftSide = false;
   private static final boolean kInvertRightSide = true;
