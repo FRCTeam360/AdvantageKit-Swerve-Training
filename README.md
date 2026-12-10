@@ -2,7 +2,7 @@
 
 This repository is for FRC Team 360's robot Rainmaker26/Rainmaker27 to add Maple Simulator into our robot code and more in the future.
 
-How to build and run sim: 
+How to build and run sim:
 
 Step 1.) ask james
 Step 2.) pray
