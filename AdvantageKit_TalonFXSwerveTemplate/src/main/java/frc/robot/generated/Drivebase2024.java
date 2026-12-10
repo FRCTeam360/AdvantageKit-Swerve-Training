@@ -17,11 +17,11 @@ import edu.wpi.first.units.measure.*;
 // as tmp/Drivebase2024.json.
 // https://v6.docs.ctr-electronics.com/en/stable/docs/tuner/tuner-swerve/index.html
 //
-// TODO: The saved export is incomplete ("IsValidConfiguration": false), so a few values could not
-// be filled in and are marked TODO below: speed at 12 V, and the drivetrain dimensions were only
-// available as track sizes. Re-open the project in Tuner X and re-export to replace them once the
-// 2024 drivebase is measured. The wheel radius is 2 in and was supplied by hand, since the export
-// records it as 0.0.
+// TODO: The saved export is incomplete ("IsValidConfiguration": false), so a few values were not
+// recorded and had to be supplied by hand (both are commented below): the wheel radius is 2 in,
+// and the speed at 12 V is the free speed implied by the gearing, not a measurement. The drivetrain
+// dimensions were only available as track sizes. Re-open the project in Tuner X and re-export once
+// the 2024 drivebase is measured.
 //
 // Nothing references this class yet; see DriveConfig for how a drivebase is handed to Drive.
 public class Drivebase2024 {
@@ -95,8 +95,10 @@ public class Drivebase2024 {
   // Measured robot speed (m/s) at 12 V applied output;
   // This is NOT the desired max robot speed - see MaxSpeed in RobotContainer instead;
   // This needs to be tuned to your individual robot
-  // TODO: not recorded in the 2024 export; replace with the measured value
-  public static final LinearVelocity kSpeedAt12Volts = MetersPerSecond.of(0);
+  // The 2024 export does not record this, so it is the free speed implied by the numbers above:
+  // 96.7 motor rps / 5.357142857 wheel turns per motor turn * 2 * pi * 2 in = 5.76 m/s.
+  // TODO: verify this against a real measurement (drive at 12 V on blocks / on the floor)
+  public static final LinearVelocity kSpeedAt12Volts = MetersPerSecond.of(5.76);
 
   // Every 1 rotation of the azimuth results in kCoupleRatio drive motor turns;
   // This may need to be tuned to your individual robot
