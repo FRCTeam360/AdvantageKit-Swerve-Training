@@ -13,14 +13,14 @@ import frc.robot.subsystems.Roller;
  * immediately, so it never stalls a sequential autonomous routine. Use a parallel path or a wait
  * after the command to keep a mechanism running, and the matching "stop" command to turn it off.
  */
-public final class AutoCommands {
+public final class AutoCommandsPathPlanner {
   /** Roller output while running (duty cycle, -1.0 to 1.0). */
   private static final double ROLLER_DUTY_CYCLE = 1.0;
 
   /** Flywheel output while spun up (duty cycle, -1.0 to 1.0). */
   private static final double FLYWHEEL_DUTY_CYCLE = 1.0;
 
-  private AutoCommands() {}
+  private AutoCommandsPathPlanner() {}
 
   /**
    * Registers every named command used by the PathPlanner autonomous routines.
