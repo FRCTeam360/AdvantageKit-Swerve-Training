@@ -178,6 +178,8 @@ public class RobotContainer {
     // Populate all options before publishing the chooser so dashboards receive the full option
     // list.
     SendableChooser<Command> chooser = AutoBuilder.buildAutoChooser();
+    addBLineAuto(chooser, "example_a");
+    addBLineAuto(chooser, "example_b");
     addBLineAuto(chooser, "test_path1");
 
     // Set up SysId routines
