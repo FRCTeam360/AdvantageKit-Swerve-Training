@@ -89,7 +89,6 @@ public class MotorIOTalonFX implements MotorIO {
         50.0, position, velocity, appliedVolts, statorCurrent, supplyCurrent, temp);
     BaseStatusSignal.setUpdateFrequencyForAll(50.0, followerSignals);
     ParentDevice.optimizeBusUtilizationForAll(leader);
-    ParentDevice.optimizeBusUtilizationForAll(followers);
   }
 
   private static TalonFXConfiguration buildTalonConfig(MechanismConfig config) {
