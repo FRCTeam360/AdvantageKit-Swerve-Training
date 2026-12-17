@@ -15,14 +15,17 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.subsystems.IntakeRoller;
+import frc.robot.subsystems.IntakeRollerIONoop;
+import frc.robot.subsystems.IntakeRollerIOSparkFlex;
 import frc.robot.subsystems.Launcher.Flywheel;
 import frc.robot.subsystems.Launcher.FlywheelIOSim;
 import frc.robot.subsystems.Launcher.FlywheelIOTalonFX;
-import frc.robot.subsystems.Roller;
+import frc.robot.subsystems.SuperStructure;
+import frc.robot.subsystems.SuperStructure.SuperWantedStates;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.DriveConfig;
 import frc.robot.subsystems.drive.GyroIO;
@@ -53,6 +56,7 @@ public class RobotContainer {
   private final Vision vision;
 
   private final Flywheel flywheel;
+  private final SuperStructure superStructure;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -125,6 +129,7 @@ public class RobotContainer {
                 new VisionIOLimelight(VisionConstants.camera0Name, drive::getRotation));
 
         flywheel = new Flywheel(new FlywheelIOTalonFX());
+        superStructure = new SuperStructure(new IntakeRoller(new IntakeRollerIOSparkFlex()));
         break;
 
       case SIM:
@@ -149,6 +154,7 @@ public class RobotContainer {
                 new VisionIOPhotonVisionSim(
                     VisionConstants.camera0Name, VisionConstants.robotToCamera0, drive::getPose));
         flywheel = new Flywheel(new FlywheelIOSim());
+        superStructure = new SuperStructure(new IntakeRoller(new IntakeRollerIONoop()));
         break;
 
       default:
@@ -166,6 +172,7 @@ public class RobotContainer {
 
         vision = new Vision(drive::addVisionMeasurement, new VisionIO() {});
         flywheel = new Flywheel(new FlywheelIOTalonFX());
+        superStructure = new SuperStructure(new IntakeRoller(new IntakeRollerIONoop()));
         break;
     }
 
@@ -199,7 +206,6 @@ public class RobotContainer {
    * edu.wpi.first.wpilibj2.command.button.JoystickButton}.
    */
   private void configureButtonBindings() {
-    Roller roller = new Roller();
     // Default command, normal field-relative drive
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
@@ -231,11 +237,18 @@ public class RobotContainer {
                             new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
                     drive)
                 .ignoringDisable(true));
-    // does the roller roll and the roll of the and roller the rolling
-    controller.y().onTrue(new InstantCommand(() -> roller.setDutyCycle(1.0)));
-    controller.y().onFalse(new InstantCommand(() -> roller.stop()));
+    // Roller control goes through the superstructure.
+    controller
+        .rightBumper()
+        .whileTrue(superStructure.setStateCommand(SuperWantedStates.INTAKING))
+        .onFalse(superStructure.setStateCommand(SuperWantedStates.IDLE));
+    controller
+        .leftBumper()
+        .whileTrue(superStructure.setStateCommand(SuperWantedStates.EJECTING))
+        .onFalse(superStructure.setStateCommand(SuperWantedStates.IDLE));
 
-    controller.leftBumper().whileTrue(flywheel.setDutyCycleCommand(() -> 1.0));
+    // Flywheel moved to Y because the bumpers now belong to the superstructure.
+    controller.y().whileTrue(flywheel.setDutyCycleCommand(() -> 1.0));
   }
 
   /**

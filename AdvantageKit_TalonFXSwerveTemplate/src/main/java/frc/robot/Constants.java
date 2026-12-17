@@ -43,6 +43,10 @@ public final class Constants {
     public static final String DRIVEBASE2024_SERIAL_ADDRESS = "03064DB8";
   }
 
+  public static final class IntakeRollerConstants {
+    public static final int CAN_ID = 3;
+  }
+
   /** Identifies the physical robot from the roboRIO serial number. */
   private static RobotType detectRobotType() {
     String serialAddress = HALUtil.getSerialNumber();

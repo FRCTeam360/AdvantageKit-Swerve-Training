@@ -9,6 +9,10 @@ Step 2.) pray
 
 by: owen kim
 
+## Superstructure
+
+`SuperStructure` coordinates the intake roller through wanted states (`IDLE`, `INTAKING`, `EJECTING`) and maps them to the roller's own state machine (`OFF`, `INTAKING`, `REVERSING`). The right bumper intakes and the left bumper ejects; releasing either returns to idle. The roller still exposes `setDutyCycleCmd(...)` for direct testing, but it is not bound by default. Logs appear under `Superstructure/WantedSuperState` and `Superstructure/CurrentSuperState`.
+
 .
 
 .
