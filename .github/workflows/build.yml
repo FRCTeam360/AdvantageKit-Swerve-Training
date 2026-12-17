@@ -10,6 +10,9 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     container: wpilib/roborio-cross-ubuntu:2025-22.04
+    defaults:
+      run:
+        working-directory: AdvantageKit_TalonFXSwerveTemplate
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -19,7 +22,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle', 'vendordeps/*.json') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('AdvantageKit_TalonFXSwerveTemplate/**/*.gradle', 'AdvantageKit_TalonFXSwerveTemplate/vendordeps/*.json') }}
           restore-keys: ${{ runner.os }}-gradle-
       - name: Grant execute permission
         run: chmod +x gradlew

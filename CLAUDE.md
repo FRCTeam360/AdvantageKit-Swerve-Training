@@ -55,10 +55,10 @@ When reviewing or writing command compositions, use these exact semantics. Do no
 ## Project Structure
 
 ```
+.github/workflows/                 # CI and Claude workflows (run inside the project folder)
 AdvantageKit_TalonFXSwerveTemplate/
 ├── build.gradle, gradlew          # Gradle project root: run commands here
 ├── vendordeps/                    # Vendor dependencies used by the build
-├── .github/workflows/             # Build, Format Check, Simulation Test
 └── src/main/java/frc/robot/
     ├── Main.java                  # Entry point (do not modify)
     ├── Robot.java                 # LoggedRobot: AdvantageKit logger setup and mode lifecycle
@@ -156,7 +156,7 @@ When reviewing a PR, follow these rules strictly:
 - **Focus on breaking changes, not nitpicks.** Flag things that could break the robot, change runtime behavior unexpectedly, or affect another mode (REAL, SIM, REPLAY) or robot type (COMPBOT_2024, COMPBOT_2025, COMPBOT_2026). Do not nitpick style, naming, or minor conventions. Trust the author.
 - **Only review lines that are part of the PR diff.** Do not flag pre-existing issues in files the PR touches. Much of this repo is upstream AdvantageKit template code. If a line was not added or modified in the diff, do not comment on it.
 - **Focus on correctness and intent of the PR.** Check that the changed code does what the PR description says and does not introduce new issues. Do not expand scope beyond the PR's purpose.
-- **CI status:** Only Build, Format Check, and Simulation Test are merge blockers.
+- **CI status:** Only Build and Format Check are merge blockers. Simulation Test runs only when started by hand until automated sim test support is added.
 
 ### What counts as a breaking change
 
